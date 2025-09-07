@@ -1,0 +1,76 @@
+<!DOCTYPE HTML>
+<html lang="en">
+
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Flood Monitoring System - Admin Dashboard</title>
+  <link rel="stylesheet" href="admin.css">
+</head>
+
+<body>
+  <h2>Flood Monitoring System - Admin Dashboard</h2>
+  <p>Welcome, Admin!</p>
+  <button class="logout-button" onclick="logout()">Logout</button>
+
+  <div class="form-container">
+    <div class="control-panel">Control Panel</div>
+
+    <div class="grid-container">
+      <div class="control-section">
+        <h4>Control Sensor</h4>
+        <button id="toggle-sensor" onclick="toggleSensor()">Toggle Sensor</button>
+        <p id="sensor-status">Sensor is currently: <span id="status-text">Loading...</span></p>
+      </div>
+
+      <div class="control-section">
+        <h4>Manage Recorded Data</h4>
+        <form id="filter-form">
+          <div class="date-range-container">
+            <div class="date-inputs">
+              <span class="date-label">From:</span>
+              <input type="date" id="start-date">
+              <span class="date-label">To:</span>
+              <input type="date" id="end-date">
+            </div>
+            <div>
+              <input type="button" value="Filter by Date" onclick="filterRecords()">
+              <input type="button" value="Show All" onclick="showAllRecords()">
+              <input type="button" value="Clear Filter" onclick="clearFilter()">
+            </div>
+            <div>
+              <input type="button" value="Delete Selected" onclick="confirmDeleteSelected()">
+            </div>
+          </div>
+        </form>
+      </div>
+
+      <div class="control-section">
+        <h4>DFPlayer Control</h4>
+        <button id="toggleSleep">Loading DFPlayer status...</button>
+        <div class="status" id="statusDiv">
+          DFPlayer Status: Loading...
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <h3>Recorded Data</h3>
+  <table id="data-table">
+    <thead>
+      <tr>
+        <th>Timestamp</th>
+        <th>Distance (CM)</th>
+        <th>Water Depth (FT)</th>
+        <th>Select</th>
+      </tr>
+    </thead>
+    <tbody>
+      <!-- Data will be inserted here -->
+    </tbody>
+  </table>
+
+  <button class="theme-toggle" id="theme-toggle">Switch to Dark Mode</button>
+  <script src="admin.js"></script>
+</body>
+
+</html>

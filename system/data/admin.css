@@ -1,0 +1,187 @@
+    /* CSS Variables for Light and Dark Mode */
+    :root {
+        --bg-color: #f4f6fb;
+        --text-color: #090f16;
+        --primary-color: #4781d1;
+        --table-bg-color: #eff5fb;
+        --table-border-color: #ccc;
+    }
+
+    [data-theme='dark'] {
+        --bg-color: #040a10;
+        --text-color: #e9f0f6;
+        --primary-color: #2b75bf;
+        --table-bg-color: #2c2c2c;
+        --table-border-color: #444;
+    }
+
+    /* General Body and Text Styling */
+    body {
+        background-color: var(--bg-color);
+        color: var(--text-color);
+        font-family: 'Arial', sans-serif;
+        text-align: center;
+        margin: 0;
+        padding: 20px;
+        transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    h2,
+    h3 {
+        color: var(--primary-color);
+        margin-bottom: 10px;
+    }
+
+    .control-panel {
+        font-size: 1.5em;
+        margin: 20px 0;
+        color: var(--primary-color);
+    }
+
+    button,
+    input[type="button"],
+    input[type="submit"] {
+        background-color: var(--primary-color);
+        color: white;
+        border: none;
+        border-radius: 5px;
+        padding: 10px 15px;
+        margin: 10px 5px;
+        cursor: pointer;
+        transition: background-color 0.3s ease;
+    }
+
+    button:hover,
+    input[type="button"]:hover,
+    input[type="submit"]:hover {
+        background-color: #59a3ee;
+    }
+
+    select,
+    input[type="date"] {
+        margin: 10px 5px;
+        padding: 10px;
+        border: 1px solid var(--table-border-color);
+        border-radius: 4px;
+        width: 100%;
+        max-width: 150px;
+        background-color: var(--table-bg-color);
+        color: var(--text-color);
+    }
+
+    .date-range-container {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .date-inputs {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .date-label {
+        font-weight: bold;
+        margin: 0 5px;
+    }
+
+    /* Table Styling */
+    table {
+        margin: 20px auto;
+        border-collapse: collapse;
+        width: 100%;
+        max-width: 900px;
+        background-color: var(--table-bg-color);
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    }
+
+    th,
+    td {
+        border: 1px solid var(--table-border-color);
+        padding: 12px;
+        text-align: center;
+        color: var(--text-color);
+    }
+
+    th {
+        background-color: var(--primary-color);
+        color: white;
+    }
+
+    #sensor-status {
+        font-weight: bold;
+        margin: 20px 0;
+    }
+
+    .form-container {
+        margin: 20px auto;
+        padding: 15px;
+        border: 1px solid var(--table-border-color);
+        border-radius: 5px;
+        background-color: var(--table-bg-color);
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .control-section {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        margin: 15px 0;
+    }
+
+    .grid-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+        gap: 15px;
+        width: 100%;
+        max-width: 900px;
+    }
+
+    .status {
+        margin-top: 10px;
+        font-weight: bold;
+    }
+
+    .sleep-btn-active {
+        background-color: #f44336 !important;
+    }
+
+    .sleep-btn-inactive {
+        background-color: var(--primary-color) !important;
+    }
+
+    .warning-text {
+        color: #ff5722;
+        font-weight: bold;
+    }
+
+    .success-text {
+        color: #4caf50;
+        font-weight: bold;
+    }
+
+    @media (max-width: 600px) {
+        .control-panel {
+            font-size: 1.2em;
+        }
+
+        table {
+            font-size: 0.9em;
+        }
+
+        select,
+        input[type="date"] {
+            max-width: 100%;
+        }
+
+        .date-inputs {
+            flex-direction: column;
+        }
+    }

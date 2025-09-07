@@ -1,0 +1,86 @@
+<!DOCTYPE HTML>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Flood Monitoring System</title>
+  <link rel="stylesheet" href="index.css">
+  <script src="https://code.highcharts.com/highcharts.js"></script>
+</head>
+
+<body>
+  <header>
+    <h2>Flood Monitoring System</h2>
+  </header>
+  <main>
+    <!-- Charts Container -->
+    <div class="charts-container">
+      <!-- Chart -->
+      <div class="chart">
+        <div class="water-level" id="water-level"></div>
+        <div class="measurement-marks">
+          <div class="mark">6ft</div>
+          <div class="mark">5ft</div>
+          <div class="mark">4ft</div>
+          <div class="mark">3ft</div>
+          <div class="mark">2ft</div>
+          <div class="mark">1ft</div>
+          <div class="mark">0ft</div>
+        </div>
+      </div>
+
+      <!-- Distance Monitoring Chart -->
+      <div id="chart-distance" style="flex: 1;" role="region" aria-labelledby="chart-title">
+        <h3 id="chart-title" hidden>Flood Level Monitoring Chart</h3>
+      </div>
+    </div>
+
+    <!-- Current Water Level Display -->
+    <div id="water-level-display" style="font-size: 1.2rem; margin-bottom: 15px;">
+      Current Water Level: <span id="current-water-level">0.00 ft</span>
+    </div>
+
+    <!-- LED Indicators for Status -->
+    <div class="container">
+      <div id="led-green" class="led" role="status" aria-live="polite">Safe</div>
+      <div id="led-orange" class="led" role="status" aria-live="polite">Stay Alert</div>
+      <div id="led-yellow" class="led" role="status" aria-live="polite">Prepare to Evacuate</div>
+      <div id="led-red" class="led" role="status" aria-live="polite">Evacuate</div>
+    </div>
+
+    <!-- Flood Safety Tips Section -->
+    <section class="tip-section">
+      <h3>Flood Safety Tips</h3>
+      <p>Stay informed about the weather conditions. Have an emergency kit ready.</p>
+      <p>Know your evacuation routes and have a plan in place.</p>
+    </section>
+
+    <!-- Admin Login Form -->
+    <div class="login-form">
+      <h3>Admin Login</h3>
+      <form action="admin.html" method="get">
+        <div class="form-group">
+          <input type="text" name="username" placeholder="Username" required class="login-input">
+        </div>
+        <div class="form-group">
+          <input type="password" name="password" placeholder="Password" required class="login-input">
+        </div>
+        <div class="form-group">
+          <button type="submit" class="login-btn">Login</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Alert Popup -->
+    <div class="alert-popup" id="alert-popup">Dangerous Flooding Detected!</div>
+
+    <!-- Theme Toggle Button -->
+    <footer>
+      <button class="theme-toggle" id="theme-toggle">Switch to Dark Mode</button>
+    </footer>
+  </main>
+  <script src="index.js"></script>
+</body>
+
+</html>
